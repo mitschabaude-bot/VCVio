@@ -587,8 +587,9 @@ theorem triple_list_mapM {I : ℝ≥0∞}
 
 /-- The expectation algebra evaluates the identity assertion. -/
 lemma μ_eq_wp (oa : OracleComp spec ℝ≥0∞) : μ oa = wp oa (fun x ↦ x) := by
-  change MAlgOrdered.μ oa = MAlgOrdered.μ (oa >>= fun x ↦ pure x)
-  rw [bind_pure]
+  unfold wp
+  rw [MAlgOrdered.toWP_wp, bind_pure]
+  rfl
 
 /-- Equal assertion-valued observations have equal quantitative WP. -/
 lemma wp_congr_evalDist_map {oa ob : OracleComp spec α} (post : α → ℝ≥0∞)

@@ -76,8 +76,8 @@ requirement authoritative over their inherited pins and makes
 `lake update --keep-toolchain` idempotent.
 -/
 require PolyFun from git
-  "https://github.com/Verified-zkEVM/PolyFun" @
-  "528b3b1fda285487e55704409bd1b058dc18fcad"
+  "https://github.com/mitschabaude-bot/PolyFun" @
+  "940635f3b52a9cd2fa39dfc5f0e123a5aa2c8abb"
 
 /-
 The Mathlib-only quantum foundation (matrix maps, instruments, registers,
@@ -87,7 +87,7 @@ require QuantumFoundations from git
   "https://github.com/lean-crypto-foundations/QuantumFoundations" @
   "5ecbeec205ce3e9e4a5b7cb900c181884856ba19"
 
-require "leanprover-community" / "mathlib" @ git "v4.36.0"
+require "leanprover-community" / "mathlib" @ git "v4.37.0"
 
 /-- Main library. -/
 @[default_target] lean_lib VCVio

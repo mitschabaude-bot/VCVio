@@ -32,7 +32,7 @@ variable {ι : Type u} {spec : OracleSpec.{u, 0} ι}
 @[gcongr]
 theorem wp_mono_of_support (mx : OracleComp spec α) {f g : α → ENNReal}
     (hfg : ∀ x ∈ support mx, f x ≤ g x) : wp mx f Lean.Order.bot ≤ wp mx g Lean.Order.bot := by
-  change MAlgOrdered.μ (mx >>= fun x ↦ pure (f x)) ≤ MAlgOrdered.μ (mx >>= fun x ↦ pure (g x))
+  simp only [MAlgOrdered.toWP_wp]
   rw [μ_eq_lintegral, μ_eq_lintegral]
   apply OracleComp.lintegral_evalDist_bind_mono_of_support mx _ _ measurable_id measurable_id
   intro a ha
