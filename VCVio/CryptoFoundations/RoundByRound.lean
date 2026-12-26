@@ -410,13 +410,13 @@ theorem extractionCondition_iff_isBounded (games : KnowledgeExtractionFamily rou
         message hdoomed hR]
       by_contra hle
       rw [not_le] at hle
-      exact hR (hEC round context message hdoomed hle)
+      exact hR (hEC round context message hdoomed (by convert hle using 2; simp [bind_pure_comp]))
   · intro hIB round context message hdoomed hlt
     by_contra hR
     have hbound := hIB round ⟨(context, message), hdoomed⟩
     rw [games.prEvent_toKnowledgeTransitionFamily_badEvent_of_not_relation round context
       message hdoomed hR] at hbound
-    exact absurd hbound (not_le.mpr hlt)
+    exact absurd hbound (not_le.mpr (by convert hlt using 2; simp [bind_pure_comp]))
 
 end KnowledgeExtractionFamily
 

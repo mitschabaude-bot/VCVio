@@ -69,6 +69,10 @@ noncomputable scoped instance instWP :
     Std.WP.WPMonad (OracleComp spec) ℝ≥0∞ EStack⟨⟩ :=
   MAlgOrdered.toWPMonad
 
+noncomputable scoped instance instIsLaxDistrib :
+    Std.WP.MonadicWP.IsLaxDistrib (OracleComp spec) :=
+  MAlgOrdered.isLaxDistrib_toWPMonad
+
 /-! ## `StateT (OracleComp spec)` WP normalization -/
 
 @[simp]
